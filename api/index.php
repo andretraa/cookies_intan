@@ -174,12 +174,11 @@ try {
     // Override storage path to /tmp/storage for Vercel read-only filesystem
     $app->useStoragePath($tmpStorage);
 
-    // Auto-migrate & seed when connected to a new/uninitialized database
+    // Apply missing schema only; seeding here would overwrite live catalog data.
     if (!file_exists('/tmp/db_migrated')) {
         try {
             if (!\Illuminate\Support\Facades\Schema::hasTable('users') || !\Illuminate\Support\Facades\Schema::hasTable('products')) {
                 \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-                \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
             }
             @touch('/tmp/db_migrated');
         } catch (\Throwable $migError) {
