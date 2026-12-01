@@ -185,6 +185,7 @@
 
     .catalog-table {
         width: 100%;
+        min-width: 1080px;
         border-collapse: collapse;
         text-align: left;
     }
@@ -396,6 +397,26 @@
         font-size: 0.88rem;
         color: var(--text-muted);
         margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+        .page-header {
+            align-items: flex-start;
+        }
+
+        .btn-add {
+            justify-content: center;
+            width: 100%;
+        }
+
+        .filter-bar {
+            align-items: stretch;
+            padding: 14px;
+        }
+
+        .search-box {
+            min-width: 100%;
+        }
     }
 </style>
 @endsection

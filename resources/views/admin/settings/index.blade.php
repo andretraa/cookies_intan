@@ -306,6 +306,35 @@
         .sticky-bar { flex-direction: column; border-radius: var(--radius-md); }
         .sticky-bar .btn-save { width: 100%; justify-content: center; }
     }
+
+    @media (max-width: 560px) {
+        .settings-card {
+            padding: 18px 16px;
+        }
+
+        .settings-card-header {
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .settings-card-title {
+            font-size: 1rem;
+        }
+
+        .tabs-nav {
+            border-radius: var(--radius-md);
+        }
+
+        .tab-item {
+            padding: 9px 14px;
+            font-size: 0.8rem;
+        }
+
+        .sticky-bar {
+            bottom: 10px;
+            padding: 12px;
+        }
+    }
 </style>
 @endsection
 

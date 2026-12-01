@@ -1,3 +1,43 @@
+## Supabase setup
+
+This Laravel app connects to Supabase through PostgreSQL; no Supabase client SDK or browser API key is needed.
+
+### Copy the current local data
+
+1. In Supabase, create a project and copy its **Session pooler** connection string from **Connect**. URL-encode special characters in the database password.
+2. Put the URL in local `.env` as `SUPABASE_DATABASE_URL`. Keep `DB_CONNECTION` set to the current local database (`mysql` in Laragon) for the copy.
+3. Ensure the active Laragon PHP has `pdo_pgsql` enabled. The DLL is included with Laragon PHP; enable `extension=pdo_pgsql` in its `php.ini`, then restart the PHP/web server.
+4. Create the Supabase tables:
+
+   ```sh
+   php artisan migrate --database=pgsql --force
+   ```
+
+5. Copy existing products, site settings, and user accounts into the **empty** Supabase tables:
+
+   ```sh
+   php artisan db:copy-to-supabase
+   ```
+
+   The command refuses to copy if any destination table already contains rows. It copies existing admin password hashes and does not change the local database. Do not run `db:seed` for this migration; the seeder resets the product catalog.
+
+6. Point Laragon at Supabase by setting these values in `.env`. Keep `SUPABASE_DATABASE_URL` configured:
+
+   ```dotenv
+   DB_CONNECTION=pgsql
+   SESSION_DRIVER=cookie
+   CACHE_STORE=array
+   QUEUE_CONNECTION=sync
+   ```
+
+   These session, cache, and queue drivers do not require extra database tables.
+
+### Connect the Vercel deployment
+
+In the Vercel project settings, add `DB_CONNECTION=pgsql` and `DATABASE_URL` for all required environments. Use the Supabase **Transaction pooler** connection string for the serverless deployment, and add `?sslmode=require` if it is not already present. Set only `DATABASE_URL` in Vercel; `SUPABASE_DATABASE_URL` is the local override. PostgreSQL emulated prepares are enabled for transaction-pooler compatibility. Redeploy after saving the variables. Do not put database credentials in frontend variables such as `VITE_*`.
+
+The Vercel entry point already detects PostgreSQL `DATABASE_URL` and configures serverless session, cache, and queue drivers. Keep the Supabase database password in Vercel environment settings and local `.env` only; never commit either value.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

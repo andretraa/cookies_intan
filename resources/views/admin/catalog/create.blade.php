@@ -247,6 +247,17 @@
             grid-template-columns: 1fr;
         }
     }
+
+    @media (max-width: 560px) {
+        .form-card {
+            padding: 20px 16px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
 </style>
 @endsection
 
